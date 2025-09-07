@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Total Tyre Expert - Precision in Tyre Claim Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background-color: #111827;
+            background-image: radial-gradient(circle at 1px 1px, rgba(209, 213, 219, 0.1) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        /* Language Switcher Logic */
+        .lang-ro { display: none; } /* Ascunde româna implicit */
+
+        /* Când limba română este activă, arată elementele RO și ascunde EN */
+        body.lang-ro-active .lang-ro { display: block; }
+        body.lang-ro-active .lang-en { display: none; }
+
+        /* Stil pentru butonul de limbă activ */
+        .lang-btn.active {
+            background-color: #0891b2; /* cyan-600 */
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Header & Navigation -->
+    <header class="bg-gray-900/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 border-b border-gray-700">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <!-- SVG Logo -->
+                <svg class="w-10 h-10 text-cyan-400" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="8"/>
+                    <path d="M30 65 Q50 45, 70 65" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M35 50 H65" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M30 35 Q50 55, 70 35" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+                <span class="text-xl font-bold text-white">
+                    Total<span class="text-cyan-400">Tyre</span>Expert
+                </span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#services" class="hover:text-cyan-400 transition-colors duration-300">
+                    <span class="lang-en">Services</span>
+                    <span class="lang-ro">Servicii</span>
+                </a>
+                <a href="#why-us" class="hover:text-cyan-400 transition-colors duration-300">
+                    <span class="lang-en">Why Us</span>
+                    <span class="lang-ro">De ce Noi</span>
+                </a>
+                <a href="#about" class="hover:text-cyan-400 transition-colors duration-300">
+                    <span class="lang-en">About Us</span>
+                    <span class="lang-ro">Despre Noi</span>
+                </a>
+                <a href="#contact" class="bg-cyan-600 hover:bg-cyan-700 text-white font-semibold px-4 py-2 rounded-lg transition-colors duration-300">
+                    <span class="lang-en">Contact Us</span>
+                    <span class="lang-ro">Contactați-ne</span>
+                </a>
+                <!-- Language Switcher -->
+                <div id="lang-switcher" class="flex items-center border border-gray-600 rounded-lg">
+                    <button data-lang="en" class="lang-btn active px-3 py-1 text-sm font-medium rounded-l-md transition-colors duration-200">EN</button>
+                    <button data-lang="ro" class="lang-btn px-3 py-1 text-sm font-medium rounded-r-md transition-colors duration-200">RO</button>
+                </div>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+             <a href="#services" class="block text-center py-2 px-4 text-sm hover:bg-gray-700"><span class="lang-en">Services</span><span class="lang-ro">Servicii</span></a>
+            <a href="#why-us" class="block text-center py-2 px-4 text-sm hover:bg-gray-700"><span class="lang-en">Why Us</span><span class="lang-ro">De ce Noi</span></a>
+            <a href="#about" class="block text-center py-2 px-4 text-sm hover:bg-gray-700"><span class="lang-en">About Us</span><span class="lang-ro">Despre Noi</span></a>
+            <a href="#contact" class="block text-center py-2 px-4 text-sm hover:bg-gray-700"><span class="lang-en">Contact Us</span><span class="lang-ro">Contactați-ne</span></a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg pt-32 pb-20">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight mb-6">
+                    <span class="lang-en">Precision, Speed, and Data in Tyre Claim Analysis</span>
+                    <span class="lang-ro">Precizie, Viteză și Date în Analiza Reclamațiilor de Anvelope</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-10">
+                    <span class="lang-en">We merge decades of industry expertise with cutting-edge digital tools to deliver fast, accurate, and objective tyre claim assessments for your business.</span>
+                    <span class="lang-ro">Îmbinăm decenii de expertiză în industrie cu instrumente digitale de ultimă generație pentru a oferi evaluări rapide, precise și obiective ale reclamațiilor de anvelope pentru afacerea dumneavoastră.</span>
+                </p>
+                <a href="#contact" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors duration-300">
+                    <span class="lang-en">Request a Demo</span>
+                    <span class="lang-ro">Cere o Demonstrație</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">
+                    <span class="lang-en">Our Core Services</span>
+                    <span class="lang-ro">Serviciile Noastre Principale</span>
+                </h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">
+                    <span class="lang-en">We've modernized tyre claim management from start to finish. Our platform provides the tools and expertise you need.</span>
+                    <span class="lang-ro">Am modernizat managementul reclamațiilor de anvelope de la început până la sfârșit. Platforma noastră vă oferă instrumentele și expertiza de care aveți nevoie.</span>
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Service 1: Claim Analysis -->
+                <div class="bg-gray-900 p-8 rounded-xl shadow-lg border border-gray-700 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-center justify-center h-16 w-16 bg-cyan-900/50 text-cyan-400 rounded-full mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">
+                        <span class="lang-en">Expert Tyre Claim Analysis</span>
+                        <span class="lang-ro">Analiză Expertă a Reclamațiilor</span>
+                    </h3>
+                    <p class="text-gray-400">
+                        <span class="lang-en">Receive unbiased, detailed reports from certified experts. We accurately identify manufacturing defects versus operational damage, giving you clear, actionable conclusions backed by evidence.</span>
+                        <span class="lang-ro">Primiți rapoarte detaliate și imparțiale de la experți certificați. Identificăm cu precizie defectele de fabricație față de daunele operaționale, oferindu-vă concluzii clare și acționabile, susținute de dovezi.</span>
+                    </p>
+                </div>
+                <!-- Service 2: Digital Platform -->
+                <div class="bg-gray-900 p-8 rounded-xl shadow-lg border border-gray-700 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-center justify-center h-16 w-16 bg-cyan-900/50 text-cyan-400 rounded-full mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">
+                        <span class="lang-en">Advanced Digital Platform</span>
+                        <span class="lang-ro">Platformă Digitală Avansată</span>
+                    </h3>
+                    <p class="text-gray-400">
+                        <span class="lang-en">Submit claims in minutes via our secure web and mobile applications. Our automated workflows, secure databases, and real-time status tracking eliminate paperwork and delays.</span>
+                        <span class="lang-ro">Trimiteți reclamații în câteva minute prin aplicațiile noastre securizate web și mobile. Fluxurile de lucru automate, bazele de date securizate și urmărirea stadiului în timp real elimină birocrația și întârzierile.</span>
+                    </p>
+                </div>
+                <!-- Service 3: Data & Know-How -->
+                <div class="bg-gray-900 p-8 rounded-xl shadow-lg border border-gray-700 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-center justify-center h-16 w-16 bg-cyan-900/50 text-cyan-400 rounded-full mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">
+                        <span class="lang-en">Data-Driven Insights</span>
+                        <span class="lang-ro">Perspective Bazate pe Date</span>
+                    </h3>
+                    <p class="text-gray-400">
+                        <span class="lang-en">Access your complete claim history through a secure database. Identify recurring issues, track performance by product line, and leverage our expert know-how to prevent future claims and reduce costs.</span>
+                        <span class="lang-ro">Accesați istoricul complet al reclamațiilor printr-o bază de date securizată. Identificați probleme recurente, urmăriți performanța pe linii de produse și folosiți expertiza noastră pentru a preveni reclamații viitoare și a reduce costurile.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-20">
+        <div class="container mx-auto px-6">
+             <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">
+                    <span class="lang-en">Why Choose Total Tyre Expert?</span>
+                    <span class="lang-ro">De ce să alegeți Total Tyre Expert?</span>
+                </h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">
+                    <span class="lang-en">We deliver more than just a report. We deliver a complete, modern solution.</span>
+                    <span class="lang-ro">Oferim mai mult decât un simplu raport. Oferim o soluție completă și modernă.</span>
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <ul class="space-y-8">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 bg-cyan-900/50 text-cyan-400 rounded-full">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-semibold text-white">
+                                    <span class="lang-en">Unmatched Speed</span>
+                                    <span class="lang-ro">Viteză Inegalabilă</span>
+                                </h4>
+                                <p class="text-gray-400">
+                                    <span class="lang-en">Our digital platform reduces claim processing time from weeks to just days, improving your cash flow and customer satisfaction.</span>
+                                    <span class="lang-ro">Platforma noastră digitală reduce timpul de procesare a reclamațiilor de la săptămâni la doar câteva zile, îmbunătățind fluxul de numerar și satisfacția clienților.</span>
+                                </p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 bg-cyan-900/50 text-cyan-400 rounded-full">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-semibold text-white">
+                                    <span class="lang-en">Data-Driven Objectivity</span>
+                                    <span class="lang-ro">Obiectivitate Bazată pe Date</span>
+                                </h4>
+                                <p class="text-gray-400">
+                                     <span class="lang-en">We replace subjective opinions with standardized, evidence-based analysis, ensuring every claim is judged fairly and consistently.</span>
+                                     <span class="lang-ro">Înlocuim opiniile subiective cu analize standardizate, bazate pe dovezi, asigurând că fiecare reclamație este evaluată corect și consecvent.</span>
+                                 </p>
+                            </div>
+                        </li>
+                         <li class="flex items-start">
+                             <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 bg-cyan-900/50 text-cyan-400 rounded-full">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 00-9-9m9 9a9 9 0 01-9-9"></path></svg>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-semibold text-white">
+                                    <span class="lang-en">Global Expertise, Local Access</span>
+                                    <span class="lang-ro">Expertiză Globală, Acces Local</span>
+                                </h4>
+                                <p class="text-gray-400">
+                                     <span class="lang-en">Our network of certified experts provides world-class knowledge, all accessible through our centralized digital platform.</span>
+                                     <span class="lang-ro">Rețeaua noastră de experți certificați oferă cunoștințe de talie mondială, toate accesibile prin platforma noastră digitală centralizată.</span>
+                                 </p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                     <img src="https://storage.googleapis.com/gemini-prod/images/418f1703-9f88-43d9-a78c-0b3a3217b79b" alt="A stylized world map with interconnected nodes representing a global network" class="rounded-xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">
+                    <span class="lang-en">About Us: A Passion for Precision and Technology</span>
+                    <span class="lang-ro">Despre Noi: Pasiune pentru Precizie și Tehnologie</span>
+                </h2>
+                 <p class="text-gray-400 mt-4 max-w-3xl mx-auto">
+                    <span class="lang-en">We combine deep industry expertise with digital innovation to redefine the standards of tyre claim management.</span>
+                    <span class="lang-ro">Combinăm expertiza aprofundată în industrie cu inovația digitală pentru a redefini standardele managementului reclamațiilor de anvelope.</span>
+                 </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Our Story -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-cyan-400 mb-4">
+                        <span class="lang-en">Our Story: A Solution Born from Industry Needs</span>
+                        <span class="lang-ro">Povestea Noastră: O Soluție Născută din Nevoile Industriei</span>
+                    </h3>
+                    <p class="text-gray-300 mb-4">
+                        <span class="lang-en">Total Tyre Expert was born from a direct observation of the challenges facing tyre manufacturers: complex and slow claim processes, overwhelming volumes of raw data, and a lack of transparent communication leading to customer dissatisfaction.</span>
+                        <span class="lang-ro">Total Tyre Expert s-a născut din observarea directă a provocărilor cu care se confruntă producătorii de anvelope: procese de reclamație complexe și lente, volume copleșitoare de date brute și o lipsă de comunicare transparentă care duce la nemulțumirea clienților.</span>
+                    </p>
+                    <p class="text-gray-300">
+                        <span class="lang-en">Traditional methods, based on paperwork and subjective assessments, can no longer meet the expectations of a dynamic market. We understood that the industry needed a transformation—a shift from manual procedures to a digital, efficient, and data-driven approach.</span>
+                        <span class="lang-ro">Metodele tradiționale, bazate pe documente și evaluări subiective, nu mai pot satisface așteptările unei piețe dinamice. Am înțeles că industria avea nevoie de o transformare — o trecere de la proceduri manuale la o abordare digitală, eficientă și bazată pe date.</span>
+                    </p>
+                </div>
+                <div>
+                    <img src="http://googleusercontent.com/image_generation_content/3" alt="An evocative image depicting an outdated and inefficient tire claim analysis process" class="rounded-xl shadow-2xl">
+                </div>
+
+                <!-- Our Solution -->
+                <div class="md:order-last">
+                     <h3 class="text-2xl font-semibold text-cyan-400 mb-4">
+                        <span class="lang-en">Our Solution: Expertise Amplified by Technology</span>
+                        <span class="lang-ro">Soluția Noastră: Expertiză Amplificată de Tehnologie</span>
+                    </h3>
+                    <p class="text-gray-300 mb-4">
+                        <span class="lang-en">At Total Tyre Expert, we have built a comprehensive platform that digitizes and optimizes the entire claim management workflow. We don't just offer a service; we provide an integrated ecosystem that delivers real benefits:</span>
+                        <span class="lang-ro">La Total Tyre Expert, am construit o platformă completă care digitalizează și optimizează întregul flux de management al reclamațiilor. Nu oferim doar un serviciu; oferim un ecosistem integrat care aduce beneficii reale:</span>
+                    </p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2">
+                        <li><span class="font-semibold"><span class="lang-en">Efficiency:</span><span class="lang-ro">Eficiență:</span></span> <span class="lang-en">We automate processes for faster resolutions and reduced costs.</span><span class="lang-ro">Automatizăm procesele pentru rezolvări mai rapide și costuri reduse.</span></li>
+                        <li><span class="font-semibold"><span class="lang-en">Objectivity:</span><span class="lang-ro">Obiectivitate:</span></span> <span class="lang-en">Our analyses are based on data and technical expertise, eliminating subjectivity.</span><span class="lang-ro">Analizele noastre se bazează pe date și expertiză tehnică, eliminând subiectivitatea.</span></li>
+                        <li><span class="font-semibold"><span class="lang-en">Transparency:</span><span class="lang-ro">Transparență:</span></span> <span class="lang-en">We provide real-time visibility into the status of every claim.</span><span class="lang-ro">Oferim vizibilitate în timp real asupra stadiului fiecărei reclamații.</span></li>
+                        <li><span class="font-semibold"><span class="lang-en">Business Intelligence (BI):</span><span class="lang-ro">Inteligență de Afaceri (BI):</span></span> <span class="lang-en">We transform claim data into valuable insights, helping you identify trends and proactively improve products and services.</span><span class="lang-ro">Transformăm datele din reclamații în perspective valoroase, ajutându-vă să identificați tendințe și să îmbunătățiți proactiv produsele și serviciile.</span></li>
+                    </ul>
+                </div>
+                 <div>
+                    <img src="https://storage.googleapis.com/gemini-prod/images/a838b939-f538-4034-8c34-31121d5a62f5" alt="A modern dashboard showing data analytics and charts" class="rounded-xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="bg-gray-800 rounded-xl shadow-lg p-8 md:p-12 max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">
+                        <span class="lang-en">Modernize Your Claim Process Today</span>
+                        <span class="lang-ro">Modernizați-vă Procesul de Reclamații Astăzi</span>
+                    </h2>
+                    <p class="text-gray-400 mt-4">
+                        <span class="lang-en">Ready to see how our platform can save you time and money? Get in touch for a personalized demo or consultation.</span>
+                        <span class="lang-ro">Sunteți gata să vedeți cum platforma noastră vă poate economisi timp și bani? Contactați-ne pentru o demonstrație personalizată sau o consultație.</span>
+                    </p>
+                </div>
+                <form action="#" method="POST">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="name" class="block text-gray-300 mb-2 font-medium"><span class="lang-en">Your Name</span><span class="lang-ro">Numele Dumneavoastră</span></label>
+                            <input type="text" id="name" name="name" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" required>
+                        </div>
+                        <div>
+                            <label for="company" class="block text-gray-300 mb-2 font-medium"><span class="lang-en">Company Name</span><span class="lang-ro">Numele Companiei</span></label>
+                            <input type="text" id="company" name="company" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" required>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label for="email" class="block text-gray-300 mb-2 font-medium"><span class="lang-en">Email Address</span><span class="lang-ro">Adresa de Email</span></label>
+                        <input type="email" id="email" name="email" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-gray-300 mb-2 font-medium"><span class="lang-en">Message</span><span class="lang-ro">Mesaj</span></label>
+                        <textarea id="message" name="message" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" required>
+                        </textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-10 rounded-lg text-lg transition-colors duration-300">
+                            <span class="lang-en">Send Inquiry</span>
+                            <span class="lang-ro">Trimiteți Solicitarea</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-400">
+            <p>
+                <span class="lang-en">&copy; 2025 Total Tyre Expert. All Rights Reserved.</span>
+                <span class="lang-ro">&copy; 2025 Total Tyre Expert. Toate drepturile rezervate.</span>
+            </p>
+            <p class="mt-2 text-sm">info@total-tyre-expert.com | +40 123 456 789</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const langSwitcher = document.getElementById('lang-switcher');
+            const langButtons = langSwitcher.querySelectorAll('.lang-btn');
+            const htmlEl = document.documentElement;
+            const bodyEl = document.body;
+
+            function setLanguage(lang) {
+                htmlEl.setAttribute('lang', lang);
+
+                if (lang === 'ro') {
+                    bodyEl.classList.add('lang-ro-active');
+                } else {
+                    bodyEl.classList.remove('lang-ro-active');
+                }
+
+                langButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.lang === lang);
+                });
+
+                localStorage.setItem('preferredLanguage', lang);
+            }
+
+            langSwitcher.addEventListener('click', (e) => {
+                const lang = e.target.dataset.lang;
+                if (lang) {
+                    setLanguage(lang);
+                }
+            });
+
+            // On page load, check for stored preference or browser language
+            const preferredLanguage = localStorage.getItem('preferredLanguage');
+            const browserLang = navigator.language.split('-')[0];
+
+            if (preferredLanguage) {
+                setLanguage(preferredLanguage);
+            } else if (browserLang === 'ro') {
+                setLanguage('ro');
+            } else {
+                setLanguage('en'); // Default to English
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
+
